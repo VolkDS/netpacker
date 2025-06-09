@@ -3,6 +3,8 @@
 
 #include <cstring>
 #include <iterator>
+#include <vector>
+#include <string>
 #include <type_traits>
 
 #include <netinet/in.h>
@@ -37,7 +39,9 @@ OutputIt put(OutputIt possition, OutputIt last, const T& value)
         nval = host_to_network(value);
     }
     else {
-        nval = host_to_network(reinterpret_cast<const unsigned_t&>(value));
+        unsigned_t output;
+        std::memcpy(&output, &value, sizeof(unsigned_t));
+        nval = host_to_network(output);
     }
 
     const auto* begin = reinterpret_cast<const uint8_t*>(&nval);
@@ -75,7 +79,9 @@ OutputIt put(OutputIt possition, OutputIt last, const T& value, size_t len)
         nval = host_to_network(value);
     }
     else {
-        nval = host_to_network(reinterpret_cast<const unsigned_t&>(value));
+        unsigned_t output;
+        std::memcpy(&output, &value, sizeof(unsigned_t));
+        nval = host_to_network(output);
     }
 
     const auto* begin = reinterpret_cast<const uint8_t*>(&nval) + sizeof(nval) - len;

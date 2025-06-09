@@ -43,7 +43,12 @@ T get(InputIt& possition, InputIt last)
         return nval;
     }
     else {
-        return reinterpret_cast<T&>(nval);
+        // https://en.cppreference.com/w/cpp/language/reinterpret_cast.html
+        // When it is needed to interpret the bytes of an object as a value of a different type,
+        // std::memcpy or std::bit_cast(since C++20) can be used:
+        T output;
+        std::memcpy(&output, &nval, sizeof(T));
+        return output;
     }
 }
 
@@ -81,7 +86,12 @@ T get(InputIt& possition, InputIt last, typename std::iterator_traits<InputIt>::
         return nval;
     }
     else {
-        return reinterpret_cast<T&>(nval);
+        // https://en.cppreference.com/w/cpp/language/reinterpret_cast.html
+        // When it is needed to interpret the bytes of an object as a value of a different type,
+        // std::memcpy or std::bit_cast(since C++20) can be used:
+        T output;
+        std::memcpy(&output, &nval, sizeof(T));
+        return output;
     }
 }
 
